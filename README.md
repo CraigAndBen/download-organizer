@@ -112,9 +112,12 @@ Register-ScheduledTask -TaskName "DownloadsOrganizer" -Action $action -Trigger $
 Test and manage:
 
 ```powershell
-Start-ScheduledTask -TaskName "DownloadsOrganizer"
+Start-ScheduledTask -TaskName "DownloadsOrganizer"      # start now
+Stop-ScheduledTask -TaskName "DownloadsOrganizer"       # stop now (restarts at next logon)
+Disable-ScheduledTask -TaskName "DownloadsOrganizer"    # stop auto-start, keep the task
+Enable-ScheduledTask -TaskName "DownloadsOrganizer"     # re-enable auto-start
 Get-ScheduledTaskInfo -TaskName "DownloadsOrganizer" | Select LastRunTime, LastTaskResult
-Unregister-ScheduledTask -TaskName "DownloadsOrganizer" -Confirm:$false
+Unregister-ScheduledTask -TaskName "DownloadsOrganizer" -Confirm:$false   # remove completely
 ```
 
 `LastTaskResult` of `267009` means the task is currently running. The task starts when you sign in, not at boot. If you uninstall the pinned Node version, re-run the registration with a new path.
