@@ -1,0 +1,17 @@
+{
+    "name": "downloads-organizer",
+    "version": "1.0.0",
+    "type": "module",
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "start": "node src/index.js",
+        "dry-run": "node src/index.js --dry-run",
+        "sweep": "node src/index.js --sweep --once",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "chokidar": "^4.0.3"
+    }
+}
